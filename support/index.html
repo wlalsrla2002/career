@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신입~3년차 영업지원·사무 채용판</title>
+<meta name="claude:search" content="같은 회사들의 공식 채용 페이지에서 확인한 신입~3년차 영업지원·운영지원·사무·정산·고객 응대 공고를 마감일 순으로 보여주는 한국어 채용 현황판. 연차와 직무로 거르고 관심·지원 상태를 표시한다. 흰 바탕에 검정과 빨강, 큰 D-day 숫자가 있는 시간표 스타일.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d4d4d4,#3a3a3a);--red:light-dark(#e4002b,#ff4a64);--fill:light-dark(#f2f2f2,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:28px;font-weight:900;line-height:1.2}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.num{font-family:Archivo,"Noto Sans KR",sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1}
+.mut{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-top:14px solid var(--red);padding:28px 0 24px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:900;line-height:1.12;margin-bottom:10px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:3px solid var(--ink);padding:10px 0}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 18px}
+.g{display:flex;flex-wrap:wrap}.g button{margin-right:-1px;padding:0 13px}
+#q{flex:1 1 190px;min-height:44px;padding:0 12px;background:var(--fill);border:1px solid var(--line);border-radius:0;font-size:16px}
+@media(max-width:700px){.bar{position:static}}
+</style>
+<header class="top"><div class="w">
+<h1>신입~3년차 영업지원·사무 채용판</h1>
+<p>디자인이나 전문 기술 없이 시작할 수 있는 지원·운영 업무를 공식 채용 페이지에서 확인해 모았습니다.</p>
+<p style="margin-top:6px"><a href="https://wlalsrla2002.github.io/career/">콘텐츠·공간 브랜딩 채용판 보기</a></p>
+<p id="news" style="margin-top:10px;font-weight:700"></p>
+<p class="mut" id="stamp"></p>
+</div></header>
+<div class="bar"><div class="w">
+<div class="g" id="lv" role="group" aria-label="연차"></div>
+<div class="g" id="jb" role="group" aria-label="직무"></div>
+<input id="q" type="search" placeholder="회사·공고·조건 검색" aria-label="검색">
+</div></div>
+<style>
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.dd{font-size:46px}.dd.hot{color:var(--red)}.dd.always{font-size:28px;padding-top:8px}
+.row h3{font-size:20px;line-height:1.35;font-weight:700;margin:2px 0 6px}
+.row h3 a{text-decoration-thickness:1px;text-underline-offset:4px}.row h3 a:hover{color:var(--red)}
+.co{font-weight:700;font-size:15px}.new{background:var(--red);color:var(--bg);padding:1px 8px;margin-left:8px;font-size:13px}
+.cond{font-weight:700}.cond b{background:var(--ink);color:var(--bg);padding:1px 8px;margin-right:8px;font-weight:700}
+.act{display:flex}.act button{margin-left:-1px;padding:0 12px;font-size:14px}
+.row.no{opacity:.45}
+#cnt{padding:22px 0 0}
+@media(max-width:760px){.row{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}.dd{font-size:30px}.dd.always{font-size:20px;padding-top:4px}.act{grid-column:2;margin-top:8px}.row h3{font-size:18px}}
+</style>
+<main class="w">
+<p id="cnt" aria-live="polite"></p>
+<div id="list"></div>
+<p style="padding:16px 0 56px"><button id="old" aria-pressed="false" hidden></button></p>
+</main>
+<style>
+.cos{background:var(--fill);padding:44px 0 52px}
+.cos .mut{margin:8px 0 20px}
+.c{display:grid;grid-template-columns:170px 92px minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.c .n{font-weight:700;font-size:17px}.c .k{font-weight:700}.c .k.y{color:var(--red)}
+.c .do{display:flex;gap:8px;align-items:center}
+.c a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.c button{font-size:14px;padding:0 12px;white-space:nowrap}
+.kw{padding:44px 0 60px}.kw .g{gap:8px;margin-top:18px}.kw .g button{margin:0}
+@media(max-width:860px){.c{grid-template-columns:minmax(0,1fr) auto}.c p,.c .do{grid-column:1/-1}}
+</style>
+<section class="cos"><div class="w">
+<h2>회사별 확인 결과</h2>
+<p class="mut">그룹 채용 페이지를 함께 쓰는 계열사 공고도 넣고 회사 이름을 괄호에 적었습니다. 업데이트 사이에 직접 채용 페이지를 열어 봤다면 ‘오늘 확인’을 눌러 두세요. 마지막으로 확인한 날짜가 남습니다.</p>
+<div id="cos"></div>
+</div></section>
+<section class="kw"><div class="w">
+<h2>채용 사이트에서 쓸 검색어</h2>
+<p class="mut">회사마다 같은 일을 다르게 부릅니다. 누르면 복사됩니다.</p>
+<div class="g" id="kws"></div>
+</div></section>
+<script>
+{
+// 업데이트할 때 바꾸는 곳: CHECKED(확인한 날), NEWS(이번에 바뀐 점 한 줄), J(공고), C(회사별 메모)
+const CHECKED='2026-12-26';
+const NEWS='첫 확인입니다. SK텔레콤 사무지원 등 내일(12월 27일) 마감되는 공고가 많으니 먼저 보세요.';
+const CJ='https://recruit.cj.net/recruit/ko/recruit/recruit/',W='https://recruit.webtoonscorp.com/rcrt/',N='https://recruit.navercorp.com/rcrt/',H='https://careers.nhn.com/recruits',S='https://recruit.sooplive.com/recruit_list.php';
+const cj=n=>CJ+'bestDetail.fo?direct=N&zz_jo_num='+n;
+// id, 회사, 제목, 연차(n 신입가능 / 2 1~2년 / 3 3년 / u 미표기), 직무(s 영업지원 / o 운영지원 / a 사무·총무 / j 정산·회계 / c 고객 응대 / e 영업). 디자인·개발·자격증이 필수인 공고는 넣지 않음, 고용형태, 마감일(''=상시), 조건, 메모, 링크, 처음 올린 날(새 공고에만, 예 '2027-01-04')
+const J=[
+['lnc-sales','현대백화점그룹 (현대L&C)','사무계약직 (영업지원)','n','s','계약직','','신입 (고졸 이상)','주문 입력, 경비 처리, 수출입·통관 지원. 서울 서초 본사.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026615&regCoCd=HDLNC'],
+['lnc-admin','현대백화점그룹 (현대L&C)','사무계약직 (경영지원)','n','a','계약직','','신입 (고졸 이상)','비품·문서 관리, 행사 지원, 경비 처리 등 서무. 서울 서초 본사.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026614&regCoCd=HDLNC'],
+['lnc-acc','현대백화점그룹 (현대L&C)','사무계약직 (회계·재무 보조)','n','j','계약직','','신입 (고졸 이상)','전표·경비 처리와 자금 보조. 서울 서초 본사.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026616&regCoCd=HDLNC'],
+['hgf-hr','현대백화점그룹 (현대그린푸드)','사무지원 (인사)','n','a','정규직','2026-12-27','신입·경력 (학력 무관)','입·퇴사 처리와 채용 운영 지원. 경기 용인 수지 본사. 컴퓨터 활용 우수자 우대.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026722&regCoCd=HDGF'],
+['handsome-acc','현대백화점그룹 (한섬)','E-운영팀 정산 담당자','3','j','계약직 1년','2027-01-31','3년 이상','온라인몰 매출·비용 정산과 손익 관리.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026734&regCoCd=HDHAN'],
+['livart-sales','현대백화점그룹 (현대리바트M&S)','가구 영업직','n','e','신입·경력','2027-01-31','신입 (전문학사 이상)','백화점·직매장에서 상담하고 판매하는 매장 근무입니다. 서울·경기·부산.','https://recruit.ehyundai.com/recruit-info/announcement/view.nhd?hireId=2026541&regCoCd=HDLSS'],
+['skt-data','SK그룹 (SK텔레콤)','정산 및 통계업무 지원 담당자','n','s','계약직 1년 (최대 2년)','2026-12-27','신입 (초대졸 이상)','수수료 정산과 영업 통계 지원. 서울 을지로. 엑셀 우수자 우대.','https://www.skcareers.com/Recruit/Detail/R262767'],
+['skt-retail','SK그룹 (SK텔레콤)','유통 제도 운영 및 정산 지원 담당자','n','s','계약직 1년 (최대 2년)','2026-12-27','신입 (초대졸 이상)','대리점 영업지원 제도 운영 보조와 정산 지원. 서울 을지로.','https://www.skcareers.com/Recruit/Detail/R262769'],
+['skt-stat','SK그룹 (SK텔레콤)','통계 및 사무지원 담당자','n','s','계약직 1년 (최대 2년)','2026-12-27','신입 (초대졸 이상)','근무지가 광주광역시입니다. 통계·정산 경험과 엑셀 중급 이상이 필요하고 오전 조기 근무가 있습니다.','https://www.skcareers.com/Recruit/Detail/R262765'],
+['skt-slip','SK그룹 (SK텔레콤)','정산 및 전표 처리 담당자','n','j','계약직 1년 (최대 2년)','2026-12-27','학력·전공 무관','휴대폰 결제 정산과 전표 처리. 필요 연차는 적혀 있지 않고 정산 경험자를 우대합니다.','https://www.skcareers.com/Recruit/Detail/R262751'],
+['skt-ad','SK그룹 (SK텔레콤)','광고 및 커머스 정산 담당자','2','j','계약직 1년 (최대 2년)','2026-12-27','1년 이상','정산 대사, 전표, 세금계산서 발행. 학력·전공 무관.','https://www.skcareers.com/Recruit/Detail/R262772'],
+['skt-office','SK그룹 (SK텔레콤)','정산 및 사무행정 담당자','2','s','계약직 1년 (최대 2년)','2026-12-27','2년 이상 (학사)','영업 예산 정산과 입찰 서류 지원. 서울 남산.','https://www.skcareers.com/Recruit/Detail/R262768'],
+['skt-car','SK그룹 (SK텔레콤)','차량관리실 사무지원 담당자','2','a','계약직 1년 (최대 2년)','2026-12-27','2년 이상 (전문대졸)','임원 차량 배차와 비용 정산. 서울 을지로.','https://www.skcareers.com/Recruit/Detail/R262770'],
+['skt-ins','SK그룹 (SK텔레콤)','4대보험 업무 담당자','u','a','계약직 1년 (최대 2년)','2026-12-29','4대보험 업무 경험','4대보험 취득·상실 신고와 급여 지원. 연차는 적혀 있지 않습니다.','https://www.skcareers.com/Recruit/Detail/R262783'],
+['skt-adot','SK그룹 (SK텔레콤)','에이닷 영상 검색 추천 서비스 운영 담당자','n','o','계약직 1년 (최대 2년)','2026-12-30','학력 무관','영상 콘텐츠 정보를 분류하고 품질을 평가하는 일. 콘텐츠에 관심 있으면 잘 맞습니다.','https://www.skcareers.com/Recruit/Detail/R262809'],
+['tmap-buy','SK그룹 (티맵모빌리티)','구매 지원 담당자','u','a','계약직 1년','2027-06-30','연차 미표기 (경력)','구매 계약과 대금 지급 지원. 필수 요건은 꼼꼼함과 MS Office 활용 정도입니다. 채용되면 일찍 닫힐 수 있습니다.','https://www.skcareers.com/Recruit/Detail/R262679'],
+['signet-sales','SK그룹 (SK시그넷)','영업관리/기획 담당','u','s','정규직','2027-01-29','연차 미표기 (경력)','실적·수주·채권 관리와 보고 자료 작성. 영업관리 경험이 필요하고 경영·상경 계열을 우대합니다.','https://www.skcareers.com/Recruit/Detail/R262045'],
+['cjone','CJ그룹 (CJ올리브네트웍스)','CJ ONE 멤버십 정산&운영 지원','2','s','계약직','2027-01-31','2~5년','제휴 영업 운영 지원과 포인트 정산. 정산이나 영업지원 경력, 엑셀 활용이 필요합니다.','https://recruit.cj.net/recruit/ko/recruit/recruit/bestDetail.fo?direct=N&zz_jo_num=J20261222040710'],
+['cjo-office','CJ그룹 (CJ올리브네트웍스)','사무지원 담당 (정산/총무)','n','a','계약직','','채용 구분 신입','계약서·비품 관리와 매출 정산. 신입 공고지만 정산·계약 업무 경험자를 찾습니다.','https://recruit.cj.net/recruit/ko/recruit/recruit/bestDetail.fo?direct=N&zz_jo_num=J20260915039588'],
+['4d-hr','CJ그룹 (CJ 4DPLEX)','인사 운영 지원','n','a','계약직 6개월','2026-12-27','신입','채용 운영과 비용 정산 지원. 월 240만원에 식대 별도. AI·영상 제작 툴을 다룰 수 있어야 합니다. 서울 상암.','https://recruit.cj.net/recruit/ko/recruit/recruit/bestDetail.fo?direct=N&zz_jo_num=J20261217040699'],
+['fresh-cs','CJ그룹 (CJ프레시웨이)','고객상담(CS)','n','c','정규직','2026-12-28','신입·경력 (고졸 이상)','고객 주문 지원과 문의 처리. 주말·휴일 교대 근무가 있습니다.','https://recruit.cj.net/recruit/ko/recruit/recruit/bestDetail.fo?direct=N&zz_jo_num=J20260831040042'],
+['nv-amd','네이버','네이버쇼핑 부문별 운영 담당자 - 쇼핑 영업 지원(AMD)','n','s','계약직 1년','2027-01-31','경력 무관 (신입 대상)','상품 등록, 쿠폰 운영, 정산 보조. 처음 해보는 업무여도 괜찮다고 적혀 있습니다. 정규 전환 없음. 분당.','https://recruit.navercorp.com/rcrt/view.do?annoId=30005455'],
+['nv-seller','네이버','스마트스토어 판매자센터 운영','n','o','계약직 1년','2026-12-29','경력 무관','판매자 문의 응대, FAQ와 데이터 정리. 정규 전환 없음. 29일 오후 6시 마감. 분당.','https://recruit.navercorp.com/rcrt/view.do?annoId=30005852'],
+['payco-settle','NHN (NHN PAYCO)','서비스 정산','n','j','계약직 1년','','신입 가능','제휴사 정산과 검증. 엑셀 함수·피벗테이블 활용이 필요합니다. 육아휴직 대체로 연장될 수 있습니다. 서울 구로.','https://careers.nhn.com/recruits/4493130490329574945'],
+['nhnad-acc','NHN (NHN AD)','재무회계','n','j','정규직','','경력 무관 (4년제)','광고비 정산과 월 결산. 회계 자격증이나 경상 계열은 우대 조건입니다.','https://careers.nhn.com/recruits/4487240971135654489'],
+['payco-b2b','NHN (NHN PAYCO)','기업복지 서비스 B2B 영업','3','e','정규직','','3~5년','식권·복지포인트 제휴 영업. 직접 계약을 성사시킨 경험이 필요합니다. 서울 구로.','https://careers.nhn.com/recruits/4468493275667517286'],
+['nhnsvc-cs','NHN (NHN Service)','고객상담','n','c','정규직','2026-12-27','경력 무관','근무지가 청주입니다. 목록 표기만 확인했으니 채용 목록에서 제목으로 찾으세요.','https://careers.nhn.com/recruits'],
+['soop-cs','SOOP','커뮤니케이션 담당 (CS/주간)','n','c','계약직 6개월','','신입','이용자 문의 응대. 하루 7시간, 휴일·야간 근무 가능자. 판교.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2332&e_idx=112'],
+['soop-mon2','SOOP','콘텐츠 모니터링 및 편성','n','o','계약직 6개월','','신입','방송 모니터링과 편성. 하루 7시간이며 야간·새벽 순환 근무가 있을 수 있습니다. 판교.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2306&e_idx=112'],
+['soop-pol2','SOOP','콘텐츠 신고 검토 및 정책 가이드 담당','n','o','계약직 6개월','','신입','신고 검토와 정책 안내. 하루 7시간, 휴일·야간 근무 가능자. 판교.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2406&e_idx=112'],
+['ssg-sponsor','신세계그룹 (SSG랜더스)','스폰서십 영업','n','e','신규 채용','2027-01-03','신입 (대졸·졸업예정)','스폰서를 직접 발굴하는 외부 영업과 계약 관리. 고용형태는 공고에서 확인하세요.','https://job.shinsegae.com/rcrut/detail/5516'],
+['lsuper','롯데그룹 (롯데슈퍼)','영업관리 신입사원','n','e','정규직 (인턴십 8주 후)','2027-01-06','신입','점포에서 발주·진열·매출을 관리하는 현장 근무. 서울/수도권과 영남권 모집. 지원할 때 사전 과제를 내야 합니다.','https://recruit.lotte.co.kr/apply/announcement/detail/22039890'],
+['glow-hr','글로우서울','채용 코디네이터 (인턴)','n','a','계약직 3개월','','경력 무관','면접 일정 조율과 채용 데이터 정리. 월 약 253만원(2026년 기준). 서울 이태원.','https://recruit.glowseoul.co.kr/job_posting/LYyPS5E8'],
+['hw-asst','한화그룹 (한화손보)','전속영업부문 사무보조 (경기)','u','a','계약직','2026-12-27','연차 미확인','27일 오후 3시 마감. 목록 표기만 확인했으니 목록에서 제목으로 찾으세요.','https://www.hanwhain.com/portal/apply/recruit'],
+['hw-ga','한화그룹 (한화손보)','GA지점 총무 (서울)','u','a','계약직','2026-12-31','연차 미확인','31일 오후 3시 마감. 충북(12월 31일)과 경남(1월 7일)도 따로 모집합니다. 목록 표기만 확인했습니다.','https://www.hanwhain.com/portal/apply/recruit'],
+['biztech','LG그룹 (비즈테크아이)','경영관리실 기획, 구매, 재무','n','a','공고 확인','2026-12-31','신입·경력','목록 표기만 확인했습니다. 목록에서 ‘비즈테크아이’로 검색하세요.','https://careers.lg.com/apply'],
+['ms-ea','무신사','Executive Assistant (임원 비서)','2','a','계약직','','2~5년','임원 일정·출장 관리와 경비 처리. 임원 비서 경력이 필요합니다. 서울 성수.','https://www.musinsacareers.com/ko/o/243744'],
+['ss-amd','삼성그룹 (삼성물산 패션부문)','온라인AMD','u','s','경력사원','2027-01-04','연차 미확인 (경력)','컨텐츠마케팅, 홀서비스와 함께 모집합니다. 목록 표기만 확인했습니다.','https://www.samsungcareers.com/hr/']
+].map(a=>({id:a[0],co:a[1],t:a[2],lv:a[3],jb:a[4],ty:a[5],end:a[6],cond:a[7],memo:a[8],url:a[9],add:a[10]||''}));
+// 회사, 채용 페이지, 메모, 상태(0=공고 없음, x=확인 불가)
+const C=[
+['현대백화점그룹','https://recruit.ehyundai.com/recruit-info/announcement/list.nhd','현대백화점과 현대퓨처넷의 지원 직무 공고는 없고 계열사 공고가 있습니다.'],
+['SK그룹','https://www.skcareers.com/Recruit','SK브로드밴드 공고는 없습니다. 모회사 SK텔레콤에서 사무지원을 많이 뽑고 있습니다.'],
+['CJ그룹','https://recruit.cj.net/recruit/ko/recruit/recruit/list.fo','CJ ENM과 티빙은 지원 직무 공고가 없습니다. 티빙 광고 영업직은 대부분 4년 이상입니다.'],
+['NHN','https://careers.nhn.com/recruits','NHN링크·벅스 포함. 호텔 안테룸 프런트는 일본어와 교대 근무가 필요해 뺐습니다.'],
+['네이버','https://recruit.navercorp.com/rcrt/list.do','두 공고 모두 1년 계약직이며 정규 전환이 없습니다.'],
+['SOOP','https://recruit.sooplive.com/recruit_list.php','모니터링 새벽 근무는 따로 모집합니다.'],
+['신세계그룹','https://job.shinsegae.com/rcrut','백화점은 매장 판매·쇼퍼 직무만 있습니다.'],
+['롯데그룹','https://recruit.lotte.co.kr/apply/announcement','롯데백화점·컬처웍스·캐논코리아의 지원 직무 공고는 없습니다.'],
+['한화그룹','https://www.hanwhain.com/portal/apply/recruit','한화갤러리아 공고는 없습니다. 한화오션 인사행정 지원도 있으나 세부 조건을 확인하지 못해 뺐습니다.'],
+['LG그룹','https://careers.lg.com/apply','LG유플러스와 LG전자의 지원 직무 공고는 없습니다.'],
+['삼성그룹','https://www.samsungcareers.com/hr/','삼성전자 DX 공고는 없습니다.'],
+['무신사','https://www.musinsacareers.com/ko/home','29CM 포함. 정산·물류 직무는 안성 물류센터 근무라 뺐습니다.'],
+['글로우서울','https://recruit.glowseoul.co.kr/recruit','해외운영 담당은 콘텐츠·공간 브랜딩 채용판에 있습니다.'],
+['KT그룹','https://recruit.kt.com/careers','KT스튜디오지니·KT의 지원 직무 공고는 없습니다. kt telecop B2C 영업은 세부 조건을 확인하지 못해 뺐습니다.'],
+['네이버웹툰','https://recruit.webtoonscorp.com/rcrt/list.do','지원 직무 공고가 없습니다.'],
+['카카오엔터테인먼트','https://careers.kakaoent.com/ko/job','3건 모두 5년 이상입니다.'],
+['디스트릭트','https://kr.dstrict.com/career','지원 직무 공고가 없습니다.'],
+['리디','https://ridi.recruit.roundhr.com/','신입~3년차 지원 직무가 없습니다.'],
+['밀리의서재','https://www.millie.town/careers/','신입~3년차 지원 직무가 없습니다.'],
+['교보문고','https://ehr.kyobobook.co.kr/recr/recruit_info_1.jsp','IT와 공간 디자이너만 접수 중입니다.'],
+['엡손코리아','https://www.epson.co.kr/Recruitment','공식 페이지에 공고 목록이 없습니다.','x'],
+['벤큐코리아','https://www.benq.com/ko-kr/about-benq/corporate.html','한국 사이트에서 채용 페이지를 찾지 못했습니다.','x'],
+['젠틀몬스터','https://www.iicombined.com/careers','공식 채용 페이지에 공고 목록이 없습니다.','x'],
+['어반플레이','https://www.urbanplay.co.kr/','공식 홈페이지에서 채용 메뉴를 찾지 못했습니다.','x']
+];
+const K=['영업지원','영업관리','운영지원','사무지원','사무보조','경영지원','총무','정산','고객지원','구매 지원','AMD','인사 운영'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const num=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5},left=e=>num(e)-num(day());
+const ko=s=>{const[a,b,c]=s.split('-').map(Number);return b+'월 '+c+'일'};
+const fresh=j=>!!j.add&&num(CHECKED)-num(j.add)<3;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let f=Object.assign({lv:'all',jb:'all',q:'',old:false},load('sup-f',{})),marks=load('sup-m',{}),checks=load('sup-c',{}),db=null;
+const LV=[['all','전체'],['new','새 공고'],['n','신입 가능'],['2','1~2년부터'],['3','3년부터'],['u','연차 미표기'],['fav','관심']],JB=[['all','모든 직무'],['s','영업지원'],['o','운영지원'],['a','사무·총무'],['j','정산·회계'],['c','고객 응대'],['e','영업']];
+const seg=(id,a)=>{$(id).innerHTML=a.map(([k,n])=>`<button data-k="${k}" aria-pressed="${f[id]===k}">${n}</button>`).join('')};
+const row=j=>{const d=j.end?left(j.end):null,m=marks[j.id]||'';
+return `<article class="row${m==='no'?' no':''}"><div class="dd num${d===null?' always':d<=3?' hot':''}">${d===null?'상시':d<0?'마감':d===0?'D-DAY':'D-'+d}</div><div><p class="co">${esc(j.co)}${fresh(j)?'<span class="new">새 공고</span>':''}</p><h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.t)}</a></h3><p class="cond"><b>${esc(j.cond)}</b>${esc(j.ty)}${j.end?' · '+ko(j.end)+' 마감':''}</p><p class="mut">${esc(j.memo)}</p></div><div class="act" role="group" aria-label="내 상태">${[['fav','관심'],['done','지원함'],['no','제외']].map(([k,n])=>`<button data-j="${j.id}" data-s="${k}" aria-pressed="${m===k}">${n}</button>`).join('')}</div></article>`};
+const draw=()=>{seg('lv',LV);seg('jb',JB);
+const q=f.q.trim().toLowerCase(),hit=J.filter(j=>(!f.co||j.co.split(' (')[0]===f.co)&&(f.lv==='all'||(f.lv==='fav'?marks[j.id]==='fav':f.lv==='new'?fresh(j):j.lv===f.lv))&&(f.jb==='all'||j.jb===f.jb)&&(!q||[j.co,j.t,j.cond,j.memo,j.ty].join(' ').toLowerCase().includes(q)));
+const open=hit.filter(j=>!j.end||left(j.end)>=0),old=hit.filter(j=>j.end&&left(j.end)<0),key=j=>(marks[j.id]==='no'?1e6:0)+(j.end?left(j.end):1e4);
+open.sort((a,b)=>key(a)-key(b));const soon=open.filter(j=>j.end&&left(j.end)<=3).length;
+$('cnt').innerHTML=`<b>${open.length}건</b>${soon?` 중 <b style="color:var(--red)">${soon}건이 3일 안에 마감</b>됩니다.`:'이 접수 중입니다.'}${f.co?` <button data-all>${esc(f.co)}만 보는 중 · 전체 보기</button>`:''}`;
+$('list').innerHTML=(f.old?[...open,...old]:open).map(row).join('')||'<p style="padding:32px 0">조건에 맞는 공고가 없습니다. 연차나 직무를 넓혀 보세요.</p>';
+$('old').hidden=!old.length;$('old').setAttribute('aria-pressed',f.old);$('old').textContent='마감 지난 공고 '+old.length+'건 '+(f.old?'숨기기':'보기');save('sup-f',f)};
+const cos=()=>{$('cos').innerHTML=C.map(([n,u,m,x],i)=>{const k=J.filter(j=>j.co.split(' (')[0]===n&&(!j.end||left(j.end)>=0)).length,z=checks['c'+i]||'',c=z>CHECKED?z:CHECKED;
+return `<div class="c"><p class="n" style="grid-column:auto">${n}</p>${k?`<button class="k y" data-go="${n}">${k}건 보기</button>`:`<span class="k">${x?'확인 불가':'해당 없음'}</span>`}<p class="mut" style="margin:0">${m}</p><div class="do"><a href="${u}" target="_blank" rel="noopener">채용 페이지</a><button data-c="c${i}" aria-pressed="${c===day()}">${c===day()?'오늘 확인함':ko(c)+' · 오늘 확인'}</button></div></div>`}).join('')};
+const put=(col,id,v)=>{if(db)db.doc(col+'/'+id).set({v}).catch(()=>{})};
+$('news').textContent=NEWS;$('stamp').textContent=CHECKED.slice(0,4)+'년 '+ko(CHECKED)+' 기준, '+C.length+'개 회사·그룹. 지원 전에 공고 원문에서 마감과 조건을 다시 확인하세요.';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){const g=b.parentElement.id,k=b.dataset.k;f[g]=k;draw();$(g).querySelector(`[data-k="${k}"]`).focus()}
+else if(b.dataset.j){const{j,s}=b.dataset,v=marks[j]===s?'':s;marks[j]=v;save('sup-m',marks);put('marks',j,v);draw();document.querySelector(`[data-j="${j}"][data-s="${s}"]`)?.focus()}
+else if(b.dataset.c){const c=b.dataset.c;checks[c]=day();save('sup-c',checks);put('checks',c,checks[c]);cos();document.querySelector(`[data-c="${c}"]`).focus()}
+else if(b.dataset.w){navigator.clipboard.writeText(b.dataset.w).then(()=>{b.textContent='복사했습니다';setTimeout(()=>b.textContent=b.dataset.w,1200)}).catch(()=>{})}
+else if('all' in b.dataset){f.co='';draw()}
+else if(b.dataset.go){f.lv='all';f.jb='all';f.q=$('q').value='';f.co=b.dataset.go;draw();$('cnt').scrollIntoView({block:'center'})}
+else if(b.id==='old'){f.old=!f.old;draw()}});
+$('q').value=f.q;$('q').addEventListener('input',e=>{f.q=e.target.value;f.co='';draw()});
+$('kws').innerHTML=K.map(k=>`<button data-w="${k}">${k}</button>`).join('');
+draw();cos();
+}
+</script>
+</body>
+</html>
