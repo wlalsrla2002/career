@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신입~3년차 콘텐츠 채용판</title>
+<meta name="claude:search" content="콘텐츠·미디어 기업과 백화점, 공간 브랜딩 회사 33곳의 공식 채용 페이지에서 확인한 신입~3년차 공고를 마감일 순으로 보여주는 한국어 채용 현황판. 연차와 직무로 걸러 보고, 관심·지원 상태를 표시하고, 회사별 공식 채용 페이지로 바로 이동한다. 흰 바탕에 검정과 빨강, 큰 D-day 숫자가 있는 시간표 스타일.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f4f4f4);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d4d4d4,#3a3a3a);--red:light-dark(#e4002b,#ff4a64);--fill:light-dark(#f2f2f2,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1160px;margin:auto;padding:0 20px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:28px;font-weight:900;line-height:1.2}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--line);border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.num{font-family:Archivo,"Noto Sans KR",sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1}
+.mut{color:var(--mut);font-size:14px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{border-top:14px solid var(--red);padding:28px 0 24px}
+h1{font-size:clamp(32px,5vw,46px);font-weight:900;line-height:1.12;margin-bottom:10px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:3px solid var(--ink);padding:10px 0}
+.bar .w{display:flex;flex-wrap:wrap;gap:8px 18px}
+.g{display:flex;flex-wrap:wrap}.g button{margin-right:-1px;padding:0 13px}
+#q{flex:1 1 190px;min-height:44px;padding:0 12px;background:var(--fill);border:1px solid var(--line);border-radius:0;font-size:16px}
+@media(max-width:700px){.bar{position:static}}
+</style>
+<header class="top"><div class="w">
+<h1>신입~3년차 콘텐츠 채용판</h1>
+<p>콘텐츠 사업부터 공간 브랜딩까지, 공식 채용 페이지에서 직접 확인한 공고만 마감이 빠른 순서로 모았습니다.</p>
+<p id="news" style="margin-top:10px;font-weight:700"></p>
+<p class="mut" id="stamp"></p>
+</div></header>
+<div class="bar"><div class="w">
+<div class="g" id="lv" role="group" aria-label="연차"></div>
+<div class="g" id="jb" role="group" aria-label="직무"></div>
+<input id="q" type="search" placeholder="회사·공고·조건 검색" aria-label="검색">
+</div></div>
+<style>
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.dd{font-size:46px}.dd.hot{color:var(--red)}.dd.always{font-size:28px;padding-top:8px}
+.row h3{font-size:20px;line-height:1.35;font-weight:700;margin:2px 0 6px}
+.row h3 a{text-decoration-thickness:1px;text-underline-offset:4px}.row h3 a:hover{color:var(--red)}
+.co{font-weight:700;font-size:15px}.new{background:var(--red);color:var(--bg);padding:1px 8px;margin-left:8px;font-size:13px}
+.cond{font-weight:700}.cond b{background:var(--ink);color:var(--bg);padding:1px 8px;margin-right:8px;font-weight:700}
+.act{display:flex}.act button{margin-left:-1px;padding:0 12px;font-size:14px}
+.row.no{opacity:.45}
+#cnt{padding:22px 0 0}
+@media(max-width:760px){.row{grid-template-columns:84px minmax(0,1fr);gap:4px 14px}.dd{font-size:30px}.dd.always{font-size:20px;padding-top:4px}.act{grid-column:2;margin-top:8px}.row h3{font-size:18px}}
+</style>
+<main class="w">
+<p id="cnt" aria-live="polite"></p>
+<div id="list"></div>
+<p style="padding:16px 0 56px"><button id="old" aria-pressed="false" hidden></button></p>
+</main>
+<style>
+.cos{background:var(--fill);padding:44px 0 52px}
+.cos .mut{margin:8px 0 20px}
+.c{display:grid;grid-template-columns:170px 92px minmax(0,1fr) auto;gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.c .n{font-weight:700;font-size:17px}.c .k{font-weight:700}.c .k.y{color:var(--red)}
+.c .do{display:flex;gap:8px;align-items:center}
+.c a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.c button{font-size:14px;padding:0 12px;white-space:nowrap}
+.kw{padding:44px 0 60px}.kw .g{gap:8px;margin-top:18px}.kw .g button{margin:0}
+@media(max-width:860px){.c{grid-template-columns:minmax(0,1fr) auto}.c p,.c .do{grid-column:1/-1}}
+</style>
+<section class="cos"><div class="w">
+<h2>회사별 확인 결과</h2>
+<p class="mut">업데이트 사이에 직접 채용 페이지를 열어 봤다면 ‘오늘 확인’을 눌러 두세요. 마지막으로 확인한 날짜가 남습니다.</p>
+<div id="cos"></div>
+</div></section>
+<section class="kw"><div class="w">
+<h2>채용 사이트에서 쓸 검색어</h2>
+<p class="mut">‘콘텐츠 마케팅’ 하나로는 놓치는 공고가 많습니다. 누르면 복사됩니다.</p>
+<div class="g" id="kws"></div>
+</div></section>
+<script>
+{
+// 업데이트할 때 바꾸는 곳: CHECKED(확인한 날), NEWS(이번에 바뀐 점 한 줄), J(공고), C(회사별 메모)
+const CHECKED='2026-12-26';
+const NEWS='디자인 전공이나 툴이 필요한 공고 9건을 빼고, 공간 기획·마케팅·운영 위주로 정리했습니다.';
+const CJ='https://recruit.cj.net/recruit/ko/recruit/recruit/',W='https://recruit.webtoonscorp.com/rcrt/',N='https://recruit.navercorp.com/rcrt/',H='https://careers.nhn.com/recruits',S='https://recruit.sooplive.com/recruit_list.php';
+const cj=n=>CJ+'bestDetail.fo?direct=N&zz_jo_num='+n;
+// id, 회사, 제목, 연차(n 신입가능 / 2 1~2년 / 3 3년 / u 미표기), 직무(b 사업 / m 마케팅 / c 콘텐츠 / s 공간 브랜딩). 디자인 전공·툴·포트폴리오가 필수인 공고는 넣지 않음, 고용형태, 마감일(''=상시), 조건, 메모, 링크, 처음 올린 날(새 공고에만, 예 '2027-01-04')
+const J=[
+['soop-travel','SOOP','여행 생태계 확장 및 콘텐츠 사업','n','b','계약직','','경력 2년 이하','콘텐츠 기획·서비스 운영 경험, 지자체·브랜드 제휴 경험이 조건에 있습니다.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2376&e_idx=112'],
+['soop-trot','SOOP','트로트 음악 사업 및 아티스트 제휴 영업','n','b','계약직','','경력 무관','아티스트 발굴과 소속사 제휴 영업. 판교 근무.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2404&e_idx=112'],
+['soop-game','SOOP','게임사파트너십 사업 기획/운영','2','b','정규직','','2년 이상','게임·IT·콘텐츠 산업의 사업/제휴 경험. 2027년 1월 중순 판교로 근무지 이동 예정.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2322&e_idx=112'],
+['soop-ggame','SOOP','Global 게임 파트너십 PM','3','b','정규직','','3년 이상','스트리머 영입, 콘텐츠 기획, 게임사 파트너십 중 하나를 직접 이끈 경험.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2414&e_idx=112'],
+['soop-jp','SOOP','Global(일본) 사업 개발','3','b','정규직','','3년 이상','라이브 스트리밍·MCN·게임 등 업계 경력.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2390&e_idx=112'],
+['soop-mon','SOOP','콘텐츠 모니터링 및 편성 (주간·새벽 각각 모집)','n','c','계약직','','신입','사업·마케팅보다 운영 직무에 가깝습니다.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2306&e_idx=112'],
+['soop-policy','SOOP','콘텐츠 신고 검토 및 정책 가이드 담당','n','c','계약직','','신입','사업·마케팅보다 운영 직무에 가깝습니다.','https://recruit.sooplive.com/recruit_list_sub.php?division=ALWAYS&sub_idx=2406&e_idx=112'],
+['wt-ugc','네이버웹툰','UGC 크리에이터 운영 (체험형 인턴)','n','m','인턴','2027-01-03','신입','영미권 퍼포먼스 마케팅 콘텐츠 기획과 성과 분석. 영어 활용. 3개월 이상 풀타임이며 정규직 전환과는 연계되지 않습니다.',W+'view.do?annoId=30005875'],
+['nv-shop','네이버','네이버쇼핑 부문별 운영 담당자 - 쇼핑 영업 지원(AMD)','n','b','계약직','2027-01-31','경력 무관','콘텐츠보다 커머스 영업 지원 성격입니다.',N+'view.do?annoId=30005455'],
+['nv-store','네이버','스마트스토어 판매자센터 운영','n','b','계약직','2026-12-29','경력 무관','플랫폼 운영 직무입니다.',N+'view.do?annoId=30005852'],
+['nv-d2sf','네이버','D2SF 캠퍼스 파트너','n','b','계약직','2026-12-28','신입','Tech 직군으로 분류된 공고입니다.',N+'view.do?annoId=30005809'],
+['snow-br','네이버 (SNOW)','브라질 컨텐츠 마케터','n','m','계약직','2026-12-27','경력 무관','포르투갈어 소통과 영상·이미지 편집이 가능해야 합니다. 약 6개월, 정규 전환 없음.',N+'view.do?annoId=30005804'],
+['enm-am','CJ ENM','[ONECEAD] 글로벌 아티스트 매니저','n','c','정규직','2026-12-27','신입·경력','1종 보통/대형 운전면허와 운전경력 1년 이상이 필수입니다.',cj('J20261217040701')],
+['enm-concert','CJ ENM','글로벌 콘서트 사업','u','b','계약직 1년','2026-12-27','연차 미표기 (경력)','기획사 또는 공연 기획사에서 글로벌 콘서트 업무를 한 경력. 목록에서 제목으로 찾으세요.',CJ+'list.fo'],
+['enm-cn','CJ ENM','중화TV 콘텐츠 수급 담당','u','b','계약직 1년','2026-12-27','연차 미표기 (경력)','중화 콘텐츠 관리 직무. 목록에서 제목으로 찾으세요.',CJ+'list.fo'],
+['enm-mnet','CJ ENM','Mnet Plus 콘텐츠 운영','3','c','정규직','','3년 이상','디지털 콘텐츠 플랫폼·방송 편성 분야 경력.',cj('J20260903039564')],
+['enm-mnetjp','CJ ENM','Mnet Plus 일본 Account Manager','3','b','정규직','','3년 이상','비즈니스 수준의 일본어가 필요합니다.',cj('J20260608039087')],
+['tv-adop','티빙','Ad Operation Manager (광고운영)','3','m','정규직','2027-01-10','3년 이상','디지털 광고 운영 실무 경력. 목록에서 ‘티빙’으로 검색하세요.',CJ+'list.fo'],
+['nl-sns','NHN링크','SNS/CRM 마케팅 담당','2','m','정규직','','2년 이상','SNS 채널 운영 경력.',H+'/4493040589461658287'],
+['nl-ip','NHN링크','IP 사업 담당','u','b','정규직','','연차 미표기 (경력)','음악 산업 근무 경력이 필요합니다.',H+'/4329884897455114913'],
+['nh-b2b','NHN','B2B 마케터','2','m','정규직','','1~5년','B2B 마케팅 실무 경력.',H+'/4453916160593043929'],
+['nh-plan','NHN','온라인 웹/앱 서비스 기획 (Junior)','2','b','정규직','','1년 이상','IT 서비스 기획 경력. Senior는 5년 이상입니다. 목록에서 제목으로 찾으세요.',H],
+['nh-ante','NHN (여행박사)','호텔 안테룸서울 Marketing&Brand팀','n','s','정규직','','신입·경력 (대리급 이하)','갤러리·카페 등 호텔 공간별 홍보와 프로모션 기획. 전공 조건은 없지만 AI·디자인 툴로 콘텐츠를 만들 수 있어야 합니다.',H+'/4451807324251255052'],
+['nh-comico','NHN (코미코)','웹툰PD','2','c','정규직','','콘텐츠 기획/제작 1년 이상','채용 구분은 경력 무관으로 올라와 있습니다.',H+'/4380802192172537120'],
+['bugs-biz','NHN벅스','사업기획 담당자','3','b','정규직','','3년 이상','서비스·콘텐츠 제휴와 계약 체결 실무 경력.',H+'/4370571654510106511'],
+['genie-pool','KT스튜디오지니','경력사원 상시채용 (인재풀 등록)','u','b','인재풀','2026-12-31','연차 미확인 (경력)','특정 직무 공고가 아니라 이력서를 등록해 두는 방식입니다.','https://recruit.kt.com/careers'],
+['glow-ovs','글로우서울','해외사업팀 해외운영파트','2','s','계약직 (3개월 뒤 정규직 전환 등 결정)','','2~6년','공간 브랜딩 회사의 해외 매장 운영과 신규 지점 오픈 준비. 디자인 업무는 없고 영어 소통이 필요하며, 발주·정산 비중이 큽니다.','https://recruit.glowseoul.co.kr/job_posting/MFkyEtZB','2026-12-26'],
+['ssg-sns','신세계그룹 (SSG랜더스)','2027 겨울인턴 (SNS/디지털마케팅)','n','m','인턴','2027-01-03','신입 (대졸·졸업예정)','구단 SNS 콘텐츠 기획과 팬 참여 프로모션 운영.','https://job.shinsegae.com/rcrut/detail/5519','2026-12-26'],
+['hs-mkt','현대백화점 (한섬)','마케팅팀 계약직','2','m','계약직','2026-12-31','2~3년','패션 브랜드 마케팅입니다. 목록 표기만 확인했으니 목록에서 제목으로 찾으세요.','https://recruit.ehyundai.com/recruit-info/announcement/list.nhd','2026-12-26'],
+['ms-kpop','무신사','K-POP 파트너십 마케터','2','m','정규직','','1년 이상','목록 표기만 확인했습니다. 세부 요건은 공고에서 보세요.','https://www.musinsacareers.com/ko/o/246554','2026-12-26']
+].map(a=>({id:a[0],co:a[1],t:a[2],lv:a[3],jb:a[4],ty:a[5],end:a[6],cond:a[7],memo:a[8],url:a[9],add:a[10]||''}));
+// 회사, 채용 페이지, 메모, 상태(0=공고 없음, x=확인 불가)
+const C=[
+['현대퓨처넷','https://recruit.ehyundai.com','그룹 채용 첫 화면에 ‘채용중’ 표시가 없습니다.'],
+['CJ ENM',CJ+'list.fo','검색 25건 중 접수 중인 사업·콘텐츠 직무만 골랐습니다.'],
+['티빙',CJ+'list.fo','14건 모두 경력직이고 광고영업·보안이 많습니다. IP & Brand Partnership은 5년 이상, Account Manager는 4년 이상입니다.'],
+['KT스튜디오지니','https://recruit.kt.com/careers','콘텐츠 사업기획 공고는 없습니다. 인재풀, 경영기획팀, 사내변호사만 접수 중입니다.'],
+['네이버웹툰',W+'list.do','정규직은 모두 경력입니다. 디자인·영상 편집 인턴은 뺐습니다.'],
+['카카오엔터테인먼트','https://careers.kakaoent.com/ko/job','3건뿐이며 IR·보안 직무로 모두 5년 이상입니다.'],
+['네이버',N+'list.do','신입·무관 공고 중 사업·마케팅·운영 직무만 골랐습니다.'],
+['NHN링크',H,'콘텐츠 영업은 5년 이상, 서비스 기획은 6년 이상입니다.'],
+['NHN',H,'계열사 공고까지 한 페이지에서 볼 수 있습니다.'],
+['NHN벅스',H,'사업기획과 IR/공시 담당자를 뽑고 있습니다.'],
+['SOOP',S,'19건 가운데 이번 조건에 맞는 공고가 가장 많습니다.'],
+['디스트릭트','https://kr.dstrict.com/career','전시공간 디자이너와 상품기획 MD는 디자인 툴이 필요해 뺐습니다. 사업개발·마케팅 공고는 없습니다.'],
+['리디','https://ridi.recruit.roundhr.com/','상품화 기획 MD는 4년 이상, 글로벌 만화 MD는 5년 이상입니다. 굿즈 디자이너는 뺐습니다.'],
+['밀리의서재','https://www.millie.town/careers/','5건 중 콘텐츠 직무는 종이책 기획 편집자 하나로 5~8년입니다.'],
+['교보문고','https://ehr.kyobobook.co.kr/recr/recruit_info_1.jsp','IT 경력과 점포 공간 디자이너만 접수 중입니다.'],
+['KT','https://recruit.kt.com/careers','콘텐츠 직무 공고가 없습니다. 그룹사 공고도 같은 페이지에 있습니다.'],
+['LG유플러스','https://careers.lg.com/apply','17건 모두 보안·개발·데이터센터 계열입니다.'],
+['SK브로드밴드','https://www.skcareers.com/Recruit','SK Careers에 올라온 186건 중 SK브로드밴드 공고를 찾지 못했습니다.'],
+['LG전자','https://careers.lg.com/apply','MS사업본부의 사업·마케팅 공고는 없습니다. 인사 조직의 체험형 인턴(채용브랜딩)만 있어 목록에서 뺐습니다.'],
+['삼성전자 DX','https://www.samsungcareers.com/hr/','그룹 전체 3건 중 삼성전자 공고가 없습니다.'],
+['롯데컬처웍스','https://recruit.lotte.co.kr/apply/announcement','구매총무팀 디자인 경력 계약직 1건뿐입니다.'],
+['캐논코리아','https://recruit.lotte.co.kr/apply/announcement','롯데그룹 채용 페이지로 접수해 온 회사입니다. 현재 9건 중 캐논 공고는 없습니다.'],
+['엡손코리아','https://www.epson.co.kr/Recruitment','공식 페이지에 공고 목록이 없어 확인하지 못했습니다.','x'],
+['벤큐코리아','https://www.benq.com/ko-kr/about-benq/corporate.html','한국 사이트에서 채용 페이지를 찾지 못했습니다. 회사 소개로 연결됩니다.','x'],
+['현대백화점','https://recruit.ehyundai.com/recruit-info/announcement/list.nhd','디자인LAB VMD팀은 관련 디자인 전공과 포트폴리오가 필요해 뺐습니다. 한섬 등 계열사 공고도 같은 페이지에 있습니다.'],
+['롯데백화점','https://recruit.lotte.co.kr/apply/announcement','롯데그룹 9건 중 백화점 공고는 없습니다.'],
+['롯데월드','https://recruit.lotte.co.kr/apply/announcement','VMD 공고는 2D·3D 디자인 프로그램이 필수라 뺐습니다.'],
+['신세계그룹','https://job.shinsegae.com/rcrut','전체 52건 중 백화점은 판매·쇼퍼·여행상품 직무이고, 브랜딩·VMD 공고는 없습니다.'],
+['한화갤러리아','https://www.hanwhain.com/portal/apply/recruit','한화그룹 42건 중 갤러리아 공고가 없습니다.'],
+['무신사','https://www.musinsacareers.com/ko/home','29CM 포함 101건. 무신사 스탠다드 VMD는 5년 이상입니다.'],
+['글로우서울','https://recruit.glowseoul.co.kr/recruit','공간 브랜딩 전문 회사입니다. PM은 7년 이상, 국내영업은 4년 이상입니다.'],
+['젠틀몬스터','https://www.iicombined.com/careers','공식 채용 페이지에 서류 반환 안내만 있고 공고 목록이 없습니다.','x'],
+['어반플레이','https://www.urbanplay.co.kr/','공식 홈페이지에서 채용 메뉴를 찾지 못했습니다.','x']
+];
+const K=['콘텐츠 사업기획','콘텐츠 사업관리','IP 사업','미디어 사업','플랫폼 사업','글로벌 사업개발','B2B 마케팅','콘텐츠 유통','라이선싱','콘텐츠 제휴','파트너십','공간 기획','공간 마케팅','브랜드 마케팅','팝업스토어 기획','리테일 마케팅','전시 기획','공간 운영'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const num=s=>{const[a,b,c]=s.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5},left=e=>num(e)-num(day());
+const ko=s=>{const[a,b,c]=s.split('-').map(Number);return b+'월 '+c+'일'};
+const fresh=j=>!!j.add&&num(CHECKED)-num(j.add)<3;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let f=Object.assign({lv:'all',jb:'all',q:'',old:false},load('jobs-f',{})),marks=load('jobs-m',{}),checks=load('jobs-c',{}),db=null;
+if(f.jb==='d')f.jb='all';
+const LV=[['all','전체'],['new','새 공고'],['n','신입 가능'],['2','1~2년부터'],['3','3년부터'],['u','연차 미표기'],['fav','관심']],JB=[['all','모든 직무'],['s','공간 브랜딩'],['b','사업·제휴'],['m','마케팅'],['c','콘텐츠']];
+const seg=(id,a)=>{$(id).innerHTML=a.map(([k,n])=>`<button data-k="${k}" aria-pressed="${f[id]===k}">${n}</button>`).join('')};
+const row=j=>{const d=j.end?left(j.end):null,m=marks[j.id]||'';
+return `<article class="row${m==='no'?' no':''}"><div class="dd num${d===null?' always':d<=3?' hot':''}">${d===null?'상시':d<0?'마감':d===0?'D-DAY':'D-'+d}</div><div><p class="co">${esc(j.co)}${fresh(j)?'<span class="new">새 공고</span>':''}</p><h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.t)}</a></h3><p class="cond"><b>${esc(j.cond)}</b>${esc(j.ty)}${j.end?' · '+ko(j.end)+' 마감':''}</p><p class="mut">${esc(j.memo)}</p></div><div class="act" role="group" aria-label="내 상태">${[['fav','관심'],['done','지원함'],['no','제외']].map(([k,n])=>`<button data-j="${j.id}" data-s="${k}" aria-pressed="${m===k}">${n}</button>`).join('')}</div></article>`};
+const draw=()=>{seg('lv',LV);seg('jb',JB);
+const q=f.q.trim().toLowerCase(),hit=J.filter(j=>(!f.co||j.co.split(' (')[0]===f.co)&&(f.lv==='all'||(f.lv==='fav'?marks[j.id]==='fav':f.lv==='new'?fresh(j):j.lv===f.lv))&&(f.jb==='all'||j.jb===f.jb)&&(!q||[j.co,j.t,j.cond,j.memo,j.ty].join(' ').toLowerCase().includes(q)));
+const open=hit.filter(j=>!j.end||left(j.end)>=0),old=hit.filter(j=>j.end&&left(j.end)<0),key=j=>(marks[j.id]==='no'?1e6:0)+(j.end?left(j.end):1e4);
+open.sort((a,b)=>key(a)-key(b));const soon=open.filter(j=>j.end&&left(j.end)<=3).length;
+$('cnt').innerHTML=`<b>${open.length}건</b>${soon?` 중 <b style="color:var(--red)">${soon}건이 3일 안에 마감</b>됩니다.`:'이 접수 중입니다.'}${f.co?` <button data-all>${esc(f.co)}만 보는 중 · 전체 보기</button>`:''}`;
+$('list').innerHTML=(f.old?[...open,...old]:open).map(row).join('')||'<p style="padding:32px 0">조건에 맞는 공고가 없습니다. 연차나 직무를 넓혀 보세요.</p>';
+$('old').hidden=!old.length;$('old').setAttribute('aria-pressed',f.old);$('old').textContent='마감 지난 공고 '+old.length+'건 '+(f.old?'숨기기':'보기');save('jobs-f',f)};
+const cos=()=>{$('cos').innerHTML=C.map(([n,u,m,x],i)=>{const k=J.filter(j=>j.co.split(' (')[0]===n&&(!j.end||left(j.end)>=0)).length,z=checks['c'+i]||'',c=z>CHECKED?z:CHECKED;
+return `<div class="c"><p class="n" style="grid-column:auto">${n}</p>${k?`<button class="k y" data-go="${n}">${k}건 보기</button>`:`<span class="k">${x?'확인 불가':'해당 없음'}</span>`}<p class="mut" style="margin:0">${m}</p><div class="do"><a href="${u}" target="_blank" rel="noopener">채용 페이지</a><button data-c="c${i}" aria-pressed="${c===day()}">${c===day()?'오늘 확인함':ko(c)+' · 오늘 확인'}</button></div></div>`}).join('')};
+const put=(col,id,v)=>{if(db)db.doc(col+'/'+id).set({v}).catch(()=>{})};
+$('news').textContent=NEWS;$('stamp').textContent=CHECKED.slice(0,4)+'년 '+ko(CHECKED)+' 기준, 회사 '+C.length+'곳. 지원 전에 공고 원문에서 마감과 조건을 다시 확인하세요.';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){const g=b.parentElement.id,k=b.dataset.k;f[g]=k;draw();$(g).querySelector(`[data-k="${k}"]`).focus()}
+else if(b.dataset.j){const{j,s}=b.dataset,v=marks[j]===s?'':s;marks[j]=v;save('jobs-m',marks);put('marks',j,v);draw();document.querySelector(`[data-j="${j}"][data-s="${s}"]`)?.focus()}
+else if(b.dataset.c){const c=b.dataset.c;checks[c]=day();save('jobs-c',checks);put('checks',c,checks[c]);cos();document.querySelector(`[data-c="${c}"]`).focus()}
+else if(b.dataset.w){navigator.clipboard.writeText(b.dataset.w).then(()=>{b.textContent='복사했습니다';setTimeout(()=>b.textContent=b.dataset.w,1200)}).catch(()=>{})}
+else if('all' in b.dataset){f.co='';draw()}
+else if(b.dataset.go){f.lv='all';f.jb='all';f.q=$('q').value='';f.co=b.dataset.go;draw();$('cnt').scrollIntoView({block:'center'})}
+else if(b.id==='old'){f.old=!f.old;draw()}});
+$('q').value=f.q;$('q').addEventListener('input',e=>{f.q=e.target.value;f.co='';draw()});
+$('kws').innerHTML=K.map(k=>`<button data-w="${k}">${k}</button>`).join('');
+draw();cos();
+if(window.claude?.use)claude.use('db').then(d=>{if(!d)return;db=d;
+d.collection('marks').onSnapshot(s=>{s.docs.forEach(x=>marks[x.id]=x.data().v);save('jobs-m',marks);draw()},()=>{});
+d.collection('checks').onSnapshot(s=>{s.docs.forEach(x=>checks[x.id]=x.data().v);save('jobs-c',checks);cos()},()=>{})}).catch(()=>{});
+}
+</script>
+</body>
+</html>
